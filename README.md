@@ -2,6 +2,8 @@
 
 **A PWA that pings you when you get close to a place you saved in Google Maps.**
 
+Live: **https://edmundapest.github.io/pwa-nearby/**
+
 Import your list, set an alert ring (500 m by default), and Nearby watches your position and fires a notification when you enter it. A built-in location simulator lets you test the whole thing from the sofa — change latitude/longitude, nudge in any direction, teleport to a place, or script a walk.
 
 Built with the same conventions as [`pwa-demo`](https://github.com/Edmundapest/pwa-atlas): vanilla ES modules, no build step, relative URLs, an offline-first service worker and no runtime dependencies.
