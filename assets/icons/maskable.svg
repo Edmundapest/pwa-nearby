@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Nearby radar mark">
+  <defs>
+    <radialGradient id="bg" cx=".3" cy=".18" r=".95">
+      <stop offset="0" stop-color="#14180C"/>
+      <stop offset=".55" stop-color="#0B0D10"/>
+      <stop offset="1" stop-color="#07080A"/>
+    </radialGradient>
+    <linearGradient id="g" x1="100" y1="100" x2="412" y2="412" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E4FF6A"/>
+      <stop offset=".55" stop-color="#C6FF3E"/>
+      <stop offset="1" stop-color="#67F5DE"/>
+    </linearGradient>
+    <radialGradient id="core" cx=".38" cy=".32" r=".75">
+      <stop offset="0" stop-color="#F4FFD0"/>
+      <stop offset=".4" stop-color="#D8FF4F"/>
+      <stop offset="1" stop-color="#7BC412"/>
+    </radialGradient>
+    <radialGradient id="halo" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#D8FF4F" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#D8FF4F" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="205" fill="url(#halo)"/>
+  <circle cx="256" cy="256" r="150" fill="none" stroke="url(#g)" stroke-width="24" opacity=".42"/>
+  <circle cx="256" cy="256" r="96" fill="none" stroke="url(#g)" stroke-width="24"/>
+  <path d="M256 256 388 124" stroke="#67F5DE" stroke-width="22" stroke-linecap="round"/>
+  <circle cx="256" cy="256" r="36" fill="url(#core)" stroke="#07080A" stroke-width="12"/>
+  <circle cx="245" cy="245" r="9" fill="#FFFFFF" fill-opacity=".7"/>
+</svg>

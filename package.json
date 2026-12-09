@@ -1,0 +1,17 @@
+{
+  "name": "pwa-nearby",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Nearby — a PWA that alerts you when you are close to places saved in your Google Maps lists.",
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "icons": "node scripts/generate-icons.mjs",
+    "test": "node --test",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.2",
+    "sharp": "^0.35.6"
+  }
+}

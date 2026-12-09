@@ -1,0 +1,58 @@
+{
+  "id": "./",
+  "name": "Nearby — Saved Place Alerts",
+  "short_name": "Nearby",
+  "description": "Get a notification when you come within 500 m of a place you saved in Google Maps. Import a list, tune the ring, and test it with a built-in location simulator.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "background_color": "#07080A",
+  "theme_color": "#07080A",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["travel", "navigation", "utilities"],
+  "icons": [
+    {
+      "src": "assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Saved places",
+      "short_name": "Places",
+      "description": "Manage imported Google Maps places",
+      "url": "./#/places",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Location simulator",
+      "short_name": "Simulate",
+      "description": "Test the alert ring without moving",
+      "url": "./#/simulate",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

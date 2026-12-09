@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nearby — Saved place alerts</title>
+  <meta name="description" content="Nearby alerts you when you get close to places saved in your Google Maps lists. Import a list, set a 500 m ring, and test it with a built-in location simulator.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#07080A">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Nearby">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https:; font-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <link rel="stylesheet" href="css/main.css">
+  <script src="js/theme.js"></script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon-180.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nearby — Saved place alerts">
+  <meta property="og:description" content="Get a notification when you are within 500 m of a place you saved in Google Maps. Works offline, stores everything on device.">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient__grid"></div>
+    <div class="ambient__glow ambient__glow--a"></div>
+    <div class="ambient__glow ambient__glow--b"></div>
+    <div class="ambient__grain"></div>
+  </div>
+
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#/radar" aria-label="Nearby home" data-link>
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="34" height="34" fill="none">
+          <circle cx="32" cy="32" r="25" stroke="url(#brand-grad)" stroke-width="3" opacity=".55"/>
+          <circle cx="32" cy="32" r="16" stroke="url(#brand-grad)" stroke-width="3"/>
+          <circle cx="32" cy="32" r="4.5" fill="#D8FF4F"/>
+          <path d="M32 32 52 12" stroke="#67F5DE" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="32" cy="32" r="7" stroke="#0A0C05" stroke-width="2.5"/>
+          <defs>
+            <linearGradient id="brand-grad" x1="7" y1="7" x2="57" y2="57" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#E4FF6A"/><stop offset=".55" stop-color="#C6FF3E"/><stop offset="1" stop-color="#67F5DE"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </span>
+      <span class="brand__text">
+        <span class="brand__name">Nearby</span>
+        <span class="brand__sub">saved place alerts</span>
+      </span>
+    </a>
+
+    <nav class="topnav" aria-label="Primary">
+      <a href="#/radar" data-nav="radar" data-link>Radar</a>
+      <a href="#/places" data-nav="places" data-link>Places <span class="topnav__count" id="nav-count">0</span></a>
+      <a href="#/simulate" data-nav="simulate" data-link>Simulator</a>
+      <a href="#/settings" data-nav="settings" data-link>Settings</a>
+    </nav>
+
+    <div class="topbar__actions">
+      <span class="live-pill live-pill--idle" id="status-pill" title="Location tracking is off">
+        <span class="live-pill__dot"></span><span class="live-pill__label">Idle</span>
+      </span>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+      </button>
+      <button class="btn btn--accent btn--sm install-trigger" type="button" id="install-btn">Install</button>
+    </div>
+  </header>
+
+  <main id="main" class="main">
+    <div class="boot">
+      <div class="boot__mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="56" height="56" fill="none">
+          <circle cx="32" cy="32" r="24" stroke="url(#boot-grad)" stroke-width="3" opacity=".5"/>
+          <circle cx="32" cy="32" r="14" stroke="url(#boot-grad)" stroke-width="3"/>
+          <circle cx="32" cy="32" r="4" fill="#D8FF4F"/>
+          <defs><linearGradient id="boot-grad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse"><stop stop-color="#E4FF6A"/><stop offset=".55" stop-color="#C6FF3E"/><stop offset="1" stop-color="#67F5DE"/></linearGradient></defs>
+        </svg>
+      </div>
+      <p class="boot__label">Locating your places</p>
+      <div class="boot__bar"><span></span></div>
+    </div>
+    <noscript>
+      <div class="noscript">
+        <h1>Nearby</h1>
+        <p>This app needs JavaScript to read your location and compare it with your saved places.</p>
+      </div>
+    </noscript>
+  </main>
+
+  <nav class="tabbar" aria-label="Primary mobile">
+    <a href="#/radar" data-nav="radar" data-link>
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/><path d="M12 12 18 6"/></svg>
+      <span>Radar</span>
+    </a>
+    <a href="#/places" data-nav="places" data-link>
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+      <span>Places</span>
+    </a>
+    <a href="#/simulate" data-nav="simulate" data-link>
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.8 18a2 2 0 0 0 1.7 3h11a2 2 0 0 0 1.7-3L14 9V3"/><path d="M7 15h10"/></svg>
+      <span>Simulate</span>
+    </a>
+    <a href="#/settings" data-nav="settings" data-link>
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h6M14 6h6M4 12h10M18 12h2M4 18h6M14 18h6"/><circle cx="12" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="12" cy="18" r="2"/></svg>
+      <span>Settings</span>
+    </a>
+  </nav>
+
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+  <dialog class="sheet" id="sheet" aria-labelledby="sheet-label">
+    <div class="sheet__chrome">
+      <div class="sheet__grab" aria-hidden="true"></div>
+      <span class="sheet__title" id="sheet-label">Details</span>
+      <button class="icon-btn sheet__close" id="sheet-close" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="sheet__scroll" id="sheet-scroll">
+      <div id="sheet-body"></div>
+    </div>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
